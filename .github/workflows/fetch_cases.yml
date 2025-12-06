@@ -1,32 +1,29 @@
 name: Fetch Case Law
 
 on:
-  workflow_dispatch:
-    inputs:
-      query:
-        description: 'Search term'
-        required: true
-        default: 'data protection'
+  workflow_dispatch:        # Allows you to manually run it
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+
+      - name: Checkout repository
         uses: actions/checkout@v3
 
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: 3.11
+          python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install gspread requests oauth2client beautifulsoup4
+        run: |
+          pip install gspread requests oauth2client beautifulsoup4
 
-      - name: Run scraper
+      - name: Run scraper script
         env:
           GOOGLE_SHEETS_KEY: ${{ secrets.GOOGLE_SHEETS_KEY }}
         run: |
-          python scripts/scrape.py "${{ github.event.inputs.query }}"
+          python scripts/scrape.py "data protection"
 
